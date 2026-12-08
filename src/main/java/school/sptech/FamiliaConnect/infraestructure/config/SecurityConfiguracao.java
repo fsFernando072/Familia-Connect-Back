@@ -60,6 +60,7 @@ public class SecurityConfiguracao {
             "/actuator/*",
             "/funcionarios/login/**",
             "/funcionarios/logout/**",
+            "/funcionarios/senha/**",
             "/error/**"
     };
 

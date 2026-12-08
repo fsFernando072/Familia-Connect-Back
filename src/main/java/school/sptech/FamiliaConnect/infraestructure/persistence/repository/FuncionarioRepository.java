@@ -19,6 +19,12 @@ public interface FuncionarioRepository extends JpaRepository<Funcionario, Intege
 
     Boolean existsByCpfAndIdNot(String cpf, Integer id);
 
+    Optional<Funcionario> findByEmail(String email);
+
+    Boolean existsByEmail(String email);
+
+    Boolean existsByEmailAndIdNot(String email, Integer id);
+
     List<Funcionario> findAllByAtivoTrue();
 
     Page<Funcionario> findByAtivoTrueAndNomeContainingIgnoreCase(String nome, Pageable pageable);

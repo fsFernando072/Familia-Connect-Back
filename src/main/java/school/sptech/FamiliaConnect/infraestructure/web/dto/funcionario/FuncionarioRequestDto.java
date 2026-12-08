@@ -1,6 +1,7 @@
 package school.sptech.FamiliaConnect.infraestructure.web.dto.funcionario;
 
 import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -18,6 +19,12 @@ public class FuncionarioRequestDto {
     @NotBlank(message = "CPF do funcionário é obrigatório")
     @CPF(message = "CPF tem que ser válido")
     private String cpf;
+
+    @Schema(description = "E-mail do funcionário (usado para redefinir a senha)")
+    @NotBlank(message = "E-mail do funcionário é obrigatório")
+    @Email(message = "E-mail do funcionário deve ser válido")
+    @Size(max = 150, message = "O e-mail do funcionário deve ter no máximo 150 caracteres")
+    private String email;
 
     @Schema(description = "Senha do funcionário")
     @NotBlank(message = "Senha do funcionário tem que ser obrigatória")
@@ -53,6 +60,14 @@ public class FuncionarioRequestDto {
 
     public void setCpf(String cpf) {
         this.cpf = cpf;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
     }
 
     public String getSenha() {

@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import school.sptech.FamiliaConnect.domain.exception.EntidadeJaCadastradaException;
 import school.sptech.FamiliaConnect.domain.exception.EntidadeNaoEncontradaException;
 import school.sptech.FamiliaConnect.domain.exception.EstoqueInsuficienteException;
+import school.sptech.FamiliaConnect.domain.exception.TokenRedefinicaoInvalidoException;
 
 import java.util.Map;
 
@@ -29,6 +30,11 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(EntidadeNaoEncontradaException.class)
     public ResponseEntity<Map<String, Object>> naoEncontrada(EntidadeNaoEncontradaException e) {
         return resposta(HttpStatus.NOT_FOUND, e);
+    }
+
+    @ExceptionHandler(TokenRedefinicaoInvalidoException.class)
+    public ResponseEntity<Map<String, Object>> tokenRedefinicaoInvalido(TokenRedefinicaoInvalidoException e) {
+        return resposta(HttpStatus.BAD_REQUEST, e);
     }
 
     @ExceptionHandler({EntidadeJaCadastradaException.class, EstoqueInsuficienteException.class})

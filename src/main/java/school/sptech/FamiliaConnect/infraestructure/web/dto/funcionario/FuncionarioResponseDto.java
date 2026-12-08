@@ -16,6 +16,9 @@ public class FuncionarioResponseDto {
     @Schema(description = "CPF do funcionário")
     private String cpf;
 
+    @Schema(description = "E-mail do funcionário")
+    private String email;
+
     @Schema(description = "Endereço de armazenamento da foto do funcionário")
     private String fotoFuncionario;
 
@@ -84,6 +87,14 @@ public class FuncionarioResponseDto {
 
     public void setCpf(String cpf) {
         this.cpf = cpf;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
     }
 
     public String getFotoFuncionario() {

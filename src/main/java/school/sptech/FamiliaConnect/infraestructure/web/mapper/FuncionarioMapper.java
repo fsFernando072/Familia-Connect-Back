@@ -17,6 +17,8 @@ public class FuncionarioMapper {
                 null
         );
 
+        funcionario.setEmail(dto.getEmail());
+
         Cargo cargo = new Cargo();
         cargo.setId(dto.getCargoId());
 
@@ -33,6 +35,8 @@ public class FuncionarioMapper {
                 dto.getSenha(),
                 null
         );
+
+        funcionario.setEmail(dto.getEmail());
 
         Cargo cargo = new Cargo();
         cargo.setId(dto.getCargoId());
@@ -57,6 +61,8 @@ public class FuncionarioMapper {
                 funcionario.getFotoUrl(),
                 funcionarioCargo
         );
+
+        funcionarioResponseDto.setEmail(funcionario.getEmail());
 
         return funcionarioResponseDto;
 

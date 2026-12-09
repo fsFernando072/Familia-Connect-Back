@@ -35,12 +35,14 @@ public class GrafanaMetricasService {
         Timestamp dataInicio = new Timestamp(inicio);
         Timestamp dataFim = new Timestamp(fim);
         switch (id) {
+            case "1":
+                return familias.painel1();
             case "2":
-                return familias.painel2();
+                return entregas.painel2(dataInicio, dataFim);
             case "3":
-                return familias.painel3();
+                return entregas.painel3(dataInicio, dataFim);
             case "4":
-                return familias.painel4();
+                return entregas.painel4(dataInicio, dataFim);
             case "5":
                 return entregas.painel5(dataInicio, dataFim);
             case "6":
@@ -48,82 +50,39 @@ public class GrafanaMetricasService {
             case "7":
                 return entregas.painel7(dataInicio, dataFim);
             case "8":
-                return entregas.painel8(dataInicio, dataFim);
+                return familias.painel8(dataInicio, dataFim);
             case "9":
-                return entregas.painel9();
+                return familias.painel9(dataInicio, dataFim);
             case "10":
-                return entregas.painel10(dataInicio, dataFim);
+                return familias.painel10();
             case "11":
-                return entregas.painel11();
+                return familias.painel11(dataInicio, dataFim);
             case "12":
-                return entregas.painel12();
+                return familias.painel12();
             case "13":
-                return entregas.painel13();
+                return entregas.painel13(dataInicio, dataFim);
+            case "14":
+                return familias.painel14(dataInicio, dataFim);
             case "15":
-                return entregas.painel15(dataInicio, dataFim);
+                validarFamilia(familiaId);
+                return entregas.painel15(familiaId, dataInicio, dataFim);
             case "16":
-                return entregas.painel16(dataInicio, dataFim);
+                validarFamilia(familiaId);
+                return entregas.painel16(familiaId);
             case "17":
-                return entregas.painel17(dataInicio, dataFim);
+                validarFamilia(familiaId);
+                return entregas.painel17(familiaId);
             case "18":
-                return entregas.painel18(dataInicio, dataFim);
+                validarFamilia(familiaId);
+                return entregas.painel18(familiaId, dataInicio, dataFim);
             case "19":
-                return entregas.painel19(dataInicio, dataFim);
-            case "20":
-                return entregas.painel20(dataInicio, dataFim);
-            case "22":
-                return entregas.painel22();
-            case "23":
-                return entregas.painel23();
-            case "24":
-                return entregas.painel24(dataInicio, dataFim);
-            case "26":
-                return entregas.painel26(dataInicio, dataFim);
-            case "27":
-                return familias.painel27();
-            case "28":
-                return familias.painel28();
-            case "29":
-                return familias.painel29();
-            case "30":
-                return familias.painel30();
-            case "31":
-                return familias.painel31();
-            case "32":
-                return familias.painel32();
-            case "101":
                 validarFamilia(familiaId);
-                return entregas.painel101(familiaId, dataInicio, dataFim);
-            case "102":
-                validarFamilia(familiaId);
-                return entregas.painel102(familiaId);
-            case "103":
-                validarFamilia(familiaId);
-                return entregas.painel103(familiaId);
-            case "104":
-                validarFamilia(familiaId);
-                return entregas.painel104(familiaId);
-            case "105":
-                validarFamilia(familiaId);
-                return entregas.painel105(familiaId, dataInicio, dataFim);
-            case "106":
-                validarFamilia(familiaId);
-                return entregas.painel106(familiaId, dataInicio, dataFim);
-            case "107":
-                validarFamilia(familiaId);
-                return entregas.painel107(familiaId, dataInicio, dataFim);
-            case "108":
-                return familias.painel108(dataInicio, dataFim);
-            case "109":
-                return familias.painel109(dataInicio, dataFim);
-            case "110":
-                return familias.painel110();
-            case "112":
-                return familias.painel112(dataInicio, dataFim);
-            case "113":
-                return familias.painel113(dataInicio, dataFim);
+                return entregas.painel19(familiaId, dataInicio, dataFim);
             default:
-                throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Painel não encontrado");
+                throw new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Painel não encontrado"
+                );
         }
     }
 

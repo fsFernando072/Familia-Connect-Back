@@ -10,6 +10,7 @@ import school.sptech.FamiliaConnect.domain.exception.DadoNaoGeradoException;
 import tools.jackson.databind.ObjectMapper;
 
 import java.time.Duration;
+import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -19,6 +20,7 @@ public class RedisService {
     private final RedisTemplate<String, Object> redisTemplate;
     private final ObjectMapper objectMapper;
     private static String prefixTicket = "ticket:";
+    private static String prefixResetSenha = "reset-senha:";
 
     public ProcessamentoCarteirinha createTicketRedis(String nomeResponsavel) {
         UUID correlationId = UUID.randomUUID();
@@ -50,6 +52,18 @@ public class RedisService {
         Object valor = redisTemplate.opsForValue().get(chave);
         if(valor == null) throw new DadoNaoGeradoException("Falha ao buscar status da carteirinha no redis");
         return objectMapper.convertValue(valor, StatusCarteirinha.class);
+    }
+
+    // Redefinição de senha: chave = hash do token, valor = id do funcionário, com TTL.
+    public void salvarTokenRedefinicaoSenha(String tokenHash, Integer idFuncionario, Duration validade) {
+        redisTemplate.opsForValue().set(prefixResetSenha + tokenHash, idFuncionario, validade);
+    }
+
+    // Lê e apaga numa operação só (GETDEL), garantindo que o token seja de uso único.
+    public Optional<Integer> consumirTokenRedefinicaoSenha(String tokenHash) {
+        Object valor = redisTemplate.opsForValue().getAndDelete(prefixResetSenha + tokenHash);
+        if (valor == null) return Optional.empty();
+        return Optional.of(Integer.valueOf(valor.toString()));
     }
 
 }

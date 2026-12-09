@@ -19,3 +19,28 @@ services:
     ports:
       - "6379:6379"
     restart: unless-stopped
+
+  rabbitmq:
+    image: rabbitmq:4-management
+    container_name: familia-connect-rabbitmq
+    ports:
+      - "5672:5672"     # AMQP (a aplicação conecta aqui)
+      - "15672:15672"   # painel web: http://localhost:15672
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USERNAME:-familiaconnect}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-familia@123}
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    restart: unless-stopped
+
+  # SMTP falso para testar o envio de e-mails em desenvolvimento (caixa de entrada em http://localhost:8025)
+  mailpit:
+    image: axllent/mailpit
+    container_name: familia-connect-mailpit
+    ports:
+      - "1025:1025"     # SMTP
+      - "8025:8025"     # painel web
+    restart: unless-stopped
+
+volumes:
+  rabbitmq_data:

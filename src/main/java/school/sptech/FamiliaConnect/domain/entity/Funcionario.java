@@ -14,6 +14,9 @@ public class Funcionario {
     private String cpf;
     private String senha;
 
+    @Column(unique = true)
+    private String email;
+
     @ManyToOne
     private Arquivo foto;
 
@@ -93,6 +96,14 @@ public class Funcionario {
 
     public void setSenha(String senha) {
         this.senha = senha;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
     }
 
     public Boolean getAtivo() {

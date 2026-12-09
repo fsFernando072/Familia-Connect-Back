@@ -85,6 +85,12 @@ public class FuncionarioService implements FuncionarioUseCase {
             throw new EntidadeJaCadastradaException("Já existe um funcionário com este cpf");
         }
 
+        String email = normalizarEmail(funcionario.getEmail());
+        if (email != null && funcionarioRepository.existsByEmail(email)) {
+            throw new EntidadeJaCadastradaException("Já existe um funcionário com este e-mail");
+        }
+        funcionario.setEmail(email);
+
         funcionario.setCargo(cargo);
         funcionario.setAtivo(true);
         funcionario.setFoto(resolverFotoFuncionario(foto, null));
@@ -108,6 +114,15 @@ public class FuncionarioService implements FuncionarioUseCase {
 
         Funcionario funcionarioExistente = funcionarioRepository.findById(id)
                 .orElseThrow(() -> new EntidadeNaoEncontradaException("Funcionário não encontrado pelo id"));
+
+        String email = normalizarEmail(funcionario.getEmail());
+        if (email == null) {
+            // Não enviou e-mail: mantém o atual para não apagar o e-mail já cadastrado.
+            email = funcionarioExistente.getEmail();
+        } else if (funcionarioRepository.existsByEmailAndIdNot(email, id)) {
+            throw new EntidadeJaCadastradaException("Já existe um funcionário com este e-mail");
+        }
+        funcionario.setEmail(email);
 
         if (funcionario.getSenha() == null || funcionario.getSenha().isEmpty()) {
             funcionario.setSenha(funcionarioExistente.getSenha());
@@ -141,6 +156,10 @@ public class FuncionarioService implements FuncionarioUseCase {
         }
 
         return novo;
+    }
+
+    private String normalizarEmail(String email) {
+        return (email == null || email.isBlank()) ? null : email.trim().toLowerCase();
     }
 
     @Transactional
